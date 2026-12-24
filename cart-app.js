@@ -26,6 +26,7 @@
       countLabel: function (n) { return "عدد القطع: " + n; },
       intro: "السلام عليكم، أرغب بطلب ما يلي من متجر مدينة الكمبيوتر:",
       totalLine: "الإجمالي (شامل ضريبة القيمة المضافة 15%)",
+      totalLineLabel: "الإجمالي (شامل ضريبة القيمة المضافة __P__)",
       vatLine: "منها ضريبة القيمة المضافة",
       emptyHint: "لم تُضف أي منتج بعد. تصفح الأقسام واختر ما يناسبك، ثم عد إلى هنا لإتمام الطلب عبر واتساب.",
       vatNote: "الأسعار تشمل ضريبة القيمة المضافة 15%، وهي مبينة أعلاه ضمن الإجمالي وليست مضافة عليه."
@@ -45,6 +46,7 @@
       countLabel: function (n) { return "Items: " + n; },
       intro: "Hello, I would like to order the following from Madinat Al Computer:",
       totalLine: "Total (VAT 15% included)",
+      totalLineLabel: "Total (VAT __P__ included)",
       vatLine: "of which VAT",
       emptyHint: "Nothing here yet. Browse the categories, pick what you need, then come back to send the order on WhatsApp.",
       vatNote: "Prices include 15% VAT. The VAT portion is shown above, already inside the total, not added to it."
@@ -124,6 +126,31 @@
     return BASE + src;
   }
 
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* Directional isolates so Latin/numeric runs do not reorder the Arabic sentence */
+  function iso(s) {
+    return '<bdi dir="ltr">' + esc(s) + "</bdi>";
+  }
+
+  function previewHtml(items) {
+    var sum = totals(items);
+    var out = [esc(t.intro)];
+    items.forEach(function (x) {
+      var p = x.product;
+      var line = esc(String(x.qty)) + " × " + esc(productName(p));
+      if (p.sku) line += " " + iso("(" + t.sku + " " + p.sku + ")");
+      line += " — " + esc(moneyText(unitHalalas(p) * x.qty));
+      out.push(line);
+    });
+    out.push("");
+    out.push(esc(t.totalLineLabel).replace("__P__", iso("15%")) + ": " + esc(moneyText(sum.total)));
+    out.push(esc(t.vatLine) + ": " + esc(moneyText(sum.vat)));
+    return out.join("\n");
+  }
+
   function messageFor(items) {
     var sum = totals(items);
     var lines = [t.intro];
@@ -165,11 +192,23 @@
     nameLink.href = productUrl(p);
     nameLink.textContent = productName(p);
     body.appendChild(nameLink);
-    if (p.sku) body.appendChild(el("p", "c-sku", t.sku + ": " + p.sku));
+    if (p.sku) {
+      var skuLine = el("p", "c-sku");
+      skuLine.appendChild(document.createTextNode(t.sku + ": "));
+      var skuVal = document.createElement("bdi");
+      skuVal.setAttribute("dir", "ltr");
+      skuVal.textContent = p.sku;
+      skuLine.appendChild(skuVal);
+      body.appendChild(skuLine);
+    }
 
     var unit = el("p", "c-unit");
     unit.appendChild(moneyNode(unitHalalas(p)));
-    unit.appendChild(document.createTextNode(" × " + x.qty));
+    var qtyIso = document.createElement("bdi");
+    qtyIso.setAttribute("dir", "ltr");
+    qtyIso.textContent = String(x.qty);
+    unit.appendChild(document.createTextNode(" × "));
+    unit.appendChild(qtyIso);
     body.appendChild(unit);
 
     var foot = el("div", "c-row-foot");
@@ -234,11 +273,11 @@
 
     var sum = totals(items);
     if (badge) badge.textContent = String(sum.count);
+    if (countLine) countLine.textContent = t.countLabel(sum.count);
 
     if (!items.length) {
       view.hidden = true;
       empty.hidden = false;
-      document.title = document.title.replace(/\s—\s.*$/, "");
       return;
     }
     view.hidden = false;
@@ -246,8 +285,6 @@
 
     list.textContent = "";
     items.forEach(function (x, i) { list.appendChild(row(x, items, i)); });
-
-    if (countLine) countLine.textContent = t.countLabel(sum.count);
 
     summary.textContent = "";
     var l1 = el("div", "c-line");
@@ -272,7 +309,13 @@
     var msg = messageFor(items);
     var href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
     checkout.href = href;
-    preview.textContent = msg;
+    preview.textContent = "";
+    previewHtml(items).split("\n").forEach(function (lineHtml) {
+      var line = document.createElement("div");
+      line.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      line.innerHTML = lineHtml;
+      preview.appendChild(line);
+    });
     checkout.setAttribute("aria-label", t.checkout);
   }
 

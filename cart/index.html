@@ -59,7 +59,9 @@ body{margin:0;background:var(--surface-page);color:var(--ink)}
 .c-clear{display:block;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line-border);border-radius:10px;background:#fff;color:var(--status-danger);font-size:13px;font-weight:600;cursor:pointer}
 .c-preview{margin-top:12px;border-top:1px dashed var(--line-border);padding-top:10px}
 .c-preview summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
-.c-preview pre{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--surface-subtle);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.c-msg{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--surface-subtle);font-family:inherit;font-size:12px;line-height:1.9}
+.c-msg>div{white-space:pre-wrap;word-break:break-word;unicode-bidi:isolate;text-align:start}
+.c-msg>div:empty{min-height:10px}
 .c-empty{text-align:center;padding:26px 14px;border:1px solid var(--line-border);border-radius:12px;background:#fff}
 .c-empty h2{font-size:18px;margin:10px 0 6px}
 .c-empty p{margin:0 auto;max-width:430px;font-size:13px;color:var(--ink-muted);line-height:1.8}
@@ -99,7 +101,7 @@ body{margin:0;background:var(--surface-page);color:var(--ink)}
       <button id="cart-clear" class="c-clear" type="button">إفراغ السلة</button>
       <details class="c-preview">
         <summary>معاينة رسالة واتساب</summary>
-        <pre id="wa-preview" dir="rtl"></pre>
+        <div id="wa-preview" class="c-msg"></div>
       </details>
     </div>
   </section>
