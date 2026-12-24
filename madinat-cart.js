@@ -43,12 +43,19 @@
     }
   }
 
+  /* Only the header and bottom-nav cart controls. The product page's
+     "add to cart" button also carries a shopping-bag icon, so a bare icon
+     match would hijack it; the real cart controls are the ones with a
+     count badge, inside the header or the mobile bottom nav. */
   function cartHosts() {
     var out = [];
     var svgs = document.querySelectorAll("svg.lucide-shopping-bag");
     for (var i = 0; i < svgs.length; i++) {
       var host = svgs[i].closest("button, a");
-      if (host && out.indexOf(host) === -1) out.push(host);
+      if (!host) continue;
+      var inChrome = !!host.closest("header") || !!host.closest('nav[aria-label*="\u0627\u0644\u062a\u0646\u0642\u0644"]');
+      var hasBadge = !!host.querySelector("span.rounded-full");
+      if (inChrome && hasBadge && out.indexOf(host) === -1) out.push(host);
     }
     return out;
   }
