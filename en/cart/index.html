@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="z4yUnq_variable antialiased" style="--brand:#A80F1D;--brand-hover:#8A0C18;--brand-tint:#FDF0F1;--ink:#16181D;--ink-muted:#5B616E;--surface-subtle:#F4F5F7;--status-danger:#C2182B">
+<head>
+<meta charSet="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cart — Madinat Al Computer</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="/madinat-al-computer/favicon.ico"/>
+<link rel="stylesheet" href="/madinat-al-computer/_next/static/chunks/0hytueby3dnpc.css"/>
+<script src="/madinat-al-computer/site-config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-page);color:var(--ink)}
+.c-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line-border)}
+.c-head-in{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:10px 14px}
+.c-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-width:0;flex:1 1 auto}
+.c-logo-mark{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--ink);color:var(--brand-tint);flex:0 0 auto}
+.c-logo-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.c-logo-txt b{font-size:15px;font-weight:700}
+.c-logo-txt span{font-size:10px;color:var(--ink-muted);font-weight:600;letter-spacing:.02em}
+.c-search{display:none}
+@media(min-width:700px){.c-search{display:flex;flex:1 1 240px;align-items:center;gap:6px;margin:0 8px}}
+.c-search input{flex:1;min-height:42px;padding:0 12px;border:1px solid var(--line-border);border-radius:8px;background:var(--surface-subtle);font:inherit;font-size:14px;color:var(--ink);min-width:0}
+.c-search button{min-height:42px;min-width:44px;border:1px solid var(--line-border);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.c-lang{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:44px;padding:0 10px;border:1px solid var(--line-border);border-radius:6px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.c-cart-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:8px;background:var(--brand);color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.c-cart-label{display:none}
+@media(min-width:520px){.c-cart-label{display:inline}}
+.c-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;padding:2px 6px;border-radius:999px;background:#fff;color:var(--brand);font-size:12px;font-weight:800;line-height:1.2}
+.c-main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.c-crumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-muted);margin-bottom:10px;flex-wrap:wrap}
+.c-crumbs a{color:var(--ink-muted);text-decoration:none}
+.c-h1{font-size:22px;font-weight:800;margin:0 0 4px}
+.c-sub{margin:0 0 16px;font-size:13px;color:var(--ink-muted);min-height:18px}
+.c-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.c-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line-border);border-radius:12px;background:#fff}
+.c-thumb{width:76px;height:76px;object-fit:contain;border:1px solid var(--line-border);border-radius:10px;background:#fff}
+.c-body{min-width:0}
+.c-name{display:block;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.5}
+.c-sku{margin:2px 0 0;font-size:11px;color:var(--ink-muted)}
+.c-unit{margin:6px 0 0;font-size:13px;color:var(--ink-muted)}
+.c-row-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.c-qty{display:inline-flex;align-items:center;border:1px solid var(--line-border);border-radius:8px;overflow:hidden;background:#fff}
+.c-step{width:40px;height:40px;border:0;background:#fff;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.c-step:disabled{opacity:.35;cursor:not-allowed}
+.c-qty-val{min-width:34px;text-align:center;font-size:14px;font-weight:700}
+.c-line-total{font-size:15px;font-weight:800;margin-inline-start:auto}
+.c-remove{border:0;background:none;color:var(--status-danger);font-size:13px;font-weight:600;cursor:pointer;padding:8px 4px;min-height:40px}
+.c-summary-wrap{margin-top:16px;border:1px solid var(--line-border);border-radius:12px;background:#fff;padding:14px}
+.c-summary{display:flex;flex-direction:column;gap:2px}
+.c-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}
+.c-line-val{font-weight:700}
+.c-line-muted{color:var(--ink-muted);font-size:13px}
+.c-line-total{border-top:1px solid var(--line-border);margin-top:6px;padding-top:10px;font-size:17px;font-weight:800}
+.c-note{margin:10px 0 0;font-size:11px;line-height:1.7;color:var(--ink-muted)}
+.c-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:14px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-size:16px;font-weight:700;border:0}
+.c-cta:hover{background:var(--brand-hover)}
+.c-cta-ghost{background:#fff;color:var(--ink);border:1px solid var(--line-border)}
+.c-clear{display:block;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line-border);border-radius:10px;background:#fff;color:var(--status-danger);font-size:13px;font-weight:600;cursor:pointer}
+.c-preview{margin-top:12px;border-top:1px dashed var(--line-border);padding-top:10px}
+.c-preview summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.c-preview pre{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--surface-subtle);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.c-empty{text-align:center;padding:26px 14px;border:1px solid var(--line-border);border-radius:12px;background:#fff}
+.c-empty h2{font-size:18px;margin:10px 0 6px}
+.c-empty p{margin:0 auto;max-width:430px;font-size:13px;color:var(--ink-muted);line-height:1.8}
+.c-cats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:16px 0 4px}
+.c-cats a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line-border);border-radius:999px;background:var(--surface-subtle);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.c-foot{border-top:1px solid var(--line-border);margin-top:30px;padding:16px;text-align:center;font-size:11px;color:var(--ink-muted)}
+.c-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<header class="c-header">
+  <div class="c-head-in">
+    <a class="c-logo" href="/madinat-al-computer/en/">
+      <span class="c-logo-mark"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu size-5 text-[var(--brand-tint)]" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></span>
+      <span class="c-logo-txt"><b>Madinat Al Computer</b><span><bdi dir="ltr">MADINAT AL COMPUTER</bdi></span></span>
+    </a>
+    <form class="c-search" role="search" action="/madinat-al-computer/search/">
+      <label class="c-sr" for="cart-search">Search</label>
+      <input id="cart-search" type="search" name="q" placeholder="Search laptops, GPUs, monitors, or SKU..."/>
+      <button type="submit" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button>
+    </form>
+    <a class="c-lang" href="/madinat-al-computer/cart/" hreflang="ar">AR</a>
+    <a class="c-cart-btn" href="/madinat-al-computer/en/cart/" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag size-4" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg><span class="c-cart-label">Cart</span><span id="cart-page-badge" class="c-badge rounded-full">0</span></a>
+  </div>
+</header>
+<main class="c-main">
+  <nav class="c-crumbs" aria-label="Breadcrumb"><a href="/madinat-al-computer/en/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Cart</span></nav>
+  <h1 class="c-h1">Your cart</h1>
+  <p id="cart-count-line" class="c-sub"></p>
+
+  <section id="cart-view" hidden>
+    <ul id="cart-items" class="c-list"></ul>
+    <div class="c-summary-wrap">
+      <div id="cart-summary" class="c-summary"></div>
+      <p class="c-note">Prices include 15% VAT. The VAT portion is shown above, already inside the total, not added to it.</p>
+      <a id="cart-checkout" class="c-cta" href="#" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle size-3.5 text-[var(--status-success)]" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><span>Send the order on WhatsApp</span></a>
+      <button id="cart-clear" class="c-clear" type="button">Empty the cart</button>
+      <details class="c-preview">
+        <summary>Preview the WhatsApp message</summary>
+        <pre id="wa-preview" dir="ltr"></pre>
+      </details>
+    </div>
+  </section>
+
+  <section id="cart-empty" class="c-empty">
+    <span class="c-logo-mark" style="margin:0 auto;width:52px;height:52px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag size-4" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg></span>
+    <h2>Your cart is empty</h2>
+    <p>Nothing here yet. Browse the categories, pick what you need, then come back to send the order on WhatsApp.</p>
+    <ul class="c-cats">      <li><a href="/madinat-al-computer/en/categories/laptops/">Laptops</a></li>
+      <li><a href="/madinat-al-computer/en/categories/desktops/">Desktops</a></li>
+      <li><a href="/madinat-al-computer/en/categories/monitors/">Monitors</a></li>
+      <li><a href="/madinat-al-computer/en/categories/peripherals/">Peripherals</a></li>
+      <li><a href="/madinat-al-computer/en/categories/graphics-cards/">Graphics cards</a></li>
+      <li><a href="/madinat-al-computer/en/categories/processors/">Processors</a></li></ul>
+    <a class="c-cta c-cta-ghost" href="/madinat-al-computer/en/">Browse the categories</a>
+  </section>
+</main>
+<footer class="c-foot"><p>Madinat Al Computer — demo storefront. Orders go through WhatsApp; there is no online payment.</p></footer>
+<script src="/madinat-al-computer/madinat-cart.js" defer></script>
+<script src="/madinat-al-computer/cart-app.js" defer></script>
+</body>
+</html>
