@@ -1,0 +1,24 @@
+/* Hero: "what do you use it for?" */
+.m-hero{background:var(--ink);color:#fff}
+.m-hero-in{max-width:1100px;margin:0 auto;padding:26px 16px 24px}
+@media(min-width:768px){.m-hero-in{padding:44px 24px 38px}}
+.m-eyebrow{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--brand-tint);opacity:.95}
+.m-title{margin:0;font-size:clamp(28px,9vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.m-lede{margin:10px 0 0;max-width:34ch;font-size:15px;line-height:1.75;color:rgba(255,255,255,.72)}
+@media(min-width:768px){.m-lede{font-size:16px;max-width:44ch}}
+.m-uses{display:grid;grid-template-columns:1fr;gap:10px;margin:20px 0 0}
+@media(min-width:720px){.m-uses{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}}
+.m-use{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:92px;padding:14px 16px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.m-use:hover,.m-use:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22);outline:none}
+.m-use-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--brand-tint);color:var(--brand)}
+.m-use-ico svg{width:24px;height:24px}
+.m-use-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.m-use-t{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.m-use-d{font-size:12px;line-height:1.6;color:var(--ink-muted)}
+.m-use-meta{font-size:11px;font-weight:700;color:var(--brand);margin-top:3px}
+.m-use-go{display:flex;align-items:center;justify-content:center;color:var(--ink-muted)}
+.m-use-go svg{width:18px;height:18px}
+[dir="rtl"] .m-use-go svg{transform:scaleX(-1)}
+.m-trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.62)}
+.m-trust li{display:inline-flex;align-items:center;gap:6px}
+.m-trust svg{width:13px;height:13px;color:var(--status-success-tint, #34d399);flex:0 0 auto}
