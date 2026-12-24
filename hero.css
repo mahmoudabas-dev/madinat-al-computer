@@ -22,3 +22,8 @@
 .m-trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.62)}
 .m-trust li{display:inline-flex;align-items:center;gap:6px}
 .m-trust svg{width:13px;height:13px;color:var(--status-success-tint, #34d399);flex:0 0 auto}
+
+/* The hero now asks "what do you use it for?", and the old two-step quiz that
+   sat directly under it asked the same question again. Hidden on the homepage
+   only (hero.css loads nowhere else). Delete this rule to bring the quiz back. */
+section[aria-labelledby="use-cases-heading"]{display:none}
